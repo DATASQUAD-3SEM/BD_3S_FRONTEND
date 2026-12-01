@@ -315,6 +315,12 @@ export default function PreGuiaSetorPage({ id, api = preGuiaSetorApi, onVoltarFi
   const cpfLimpo = detalhe.beneficiario.cpf?.replace(/\D/g, '');
   const cpfFormatado = (cpfLimpo && cpfLimpo.length === 11) ? formatarCpf(cpfLimpo) : '—';
 
+  // Pré-guia de dependente: o paciente é o dependente; o beneficiário continua sendo o titular.
+  const dependente = detalhe.dependente ?? null;
+  const cpfDependenteLimpo = dependente?.cpf?.replace(/\D/g, '');
+  const cpfDependenteFormatado =
+    cpfDependenteLimpo && cpfDependenteLimpo.length === 11 ? formatarCpf(cpfDependenteLimpo) : '—';
+
   return (
     <section className="pgs" aria-labelledby="pgs-titulo">
       <div className="pgs__cabecalho">
@@ -328,7 +334,35 @@ export default function PreGuiaSetorPage({ id, api = preGuiaSetorApi, onVoltarFi
         <div className="pgs__coluna-principal">
           <section className="pgs__cartao" aria-labelledby="pgs-dados">
             <h2 id="pgs-dados">Dados</h2>
-            <dl className="pgs__dados">
+            {dependente && (
+              <>
+                <h3 className="pgs__subtitulo">Paciente (dependente)</h3>
+                <dl className="pgs__dados" aria-label="Dados do dependente">
+                  <div>
+                    <dt>Dependente</dt>
+                    <dd>{dependente.nome}</dd>
+                  </div>
+                  <div>
+                    <dt>Vínculo</dt>
+                    <dd>{dependente.vinculo || '—'}</dd>
+                  </div>
+                  <div>
+                    <dt>CPF do dependente</dt>
+                    <dd>{cpfDependenteFormatado}</dd>
+                  </div>
+                  <div>
+                    <dt>Prec CP do dependente</dt>
+                    <dd>{formatarPrecCp(dependente.precCp)}</dd>
+                  </div>
+                  <div>
+                    <dt>Faixa etária do dependente</dt>
+                    <dd>{dependente.faixaEtaria}</dd>
+                  </div>
+                </dl>
+                <h3 className="pgs__subtitulo">Titular</h3>
+              </>
+            )}
+            <dl className="pgs__dados" aria-label={dependente ? 'Dados do titular' : undefined}>
               <div>
                 <dt>Beneficiário</dt>
                 <dd>{detalhe.beneficiario.nome}</dd>
@@ -408,7 +442,7 @@ export default function PreGuiaSetorPage({ id, api = preGuiaSetorApi, onVoltarFi
                 erroUg={erroUg}
                 erroValidade={erroValidade}
                 conferenciaPendente={conferenciaPendente}
-                precCpCadastrado={detalhe.beneficiario.precCp}
+                precCpCadastrado={dependente?.precCp ?? detalhe.beneficiario.precCp}
                 precCpLido={precCpLido}
                 precCpConfere={precCpConfere}
                 pacienteDaLeitura={anexo?.paciente ?? null}
