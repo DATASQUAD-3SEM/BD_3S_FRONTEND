@@ -11,6 +11,19 @@ export interface BeneficiarioDetalhe {
   faixaEtaria: string;
 }
 
+/**
+ * Dependente que é o paciente da pré-guia (dados próprios, não os do titular). Vem nulo/ausente quando o paciente
+ * é o próprio titular. `tipo`: MAIOR, MENOR_TITULAR ou MENOR_RESPONSAVEL.
+ */
+export interface DependenteDetalhe {
+  nome: string;
+  cpf?: string | null;
+  precCp: string;
+  faixaEtaria: string;
+  vinculo?: string | null;
+  tipo?: string | null;
+}
+
 export interface ProcedimentoDetalhe {
   codigoTuss: string;
   nome: string;
@@ -65,7 +78,9 @@ export interface DetalhePreGuia {
   numero: string;
   status: StatusPreGuia;
   origem: OrigemPreGuia;
+  /** Sempre o titular. Quando a pré-guia é de um dependente, os dados dele vêm em `dependente`. */
   beneficiario: BeneficiarioDetalhe;
+  dependente?: DependenteDetalhe | null;
   ocsNome: string;
   procedimentos: ProcedimentoDetalhe[];
   medicoCriador: MedicoCriador | null;
