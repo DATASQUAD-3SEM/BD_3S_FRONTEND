@@ -134,7 +134,14 @@ export default function FilaPreGuiasPage({ api = filaPreGuiasApi, onAbrir }: Pro
                   return (
                     <tr key={p.id}>
                       <td>{p.numero}</td>
-                      <td>{p.beneficiarioNome}</td>
+                      <td>
+                        {p.beneficiarioNome}
+                        {p.pacienteDependente && p.pacienteNome && (
+                          <span className="fila-pre-guias__paciente">
+                            Paciente: {p.pacienteNome} (dependente)
+                          </span>
+                        )}
+                      </td>
                       <td>{p.ocsNome}</td>
                       <td>{ORIGEM[p.origem] ?? p.origem}</td>
                       <td>{formatarDiaMes(p.dataCriacao)}</td>

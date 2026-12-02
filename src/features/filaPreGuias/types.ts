@@ -9,7 +9,12 @@ export type { OrigemPreGuia, StatusPreGuia };
 export interface ItemFila {
   id: number;
   numero: string;
+  /** Sempre o titular. */
   beneficiarioNome: string;
+  /** Quem fará o exame: o dependente quando houver, senão o titular. */
+  pacienteNome?: string;
+  /** O paciente da pré-guia é um dependente. */
+  pacienteDependente?: boolean;
   ocsNome: string;
   origem: OrigemPreGuia;
   dataCriacao: string;

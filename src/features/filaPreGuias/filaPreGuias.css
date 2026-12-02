@@ -33,3 +33,5 @@
 @media (max-width: 600px) {
   .fila-pre-guias__filtros input { max-width: none; }
 }
+
+.fila-pre-guias__paciente { display: block; margin-top: 2px; font-size: 13px; color: #6b7a71; }
