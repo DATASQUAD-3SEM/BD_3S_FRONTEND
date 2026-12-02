@@ -152,8 +152,22 @@ export default function GuiasParaImpressaoPage({ api = guiasRecepcaoApi }: Props
               {resultados.map((g) => (
                 <tr key={g.guiaId}>
                   <td>{g.numero}</td>
-                  <td>{g.beneficiarioNome}</td>
-                  <td>{formatarPrecCp(g.precCp)}</td>
+                  <td>
+                    {g.beneficiarioNome}
+                    {g.pacienteDependente && g.pacienteNome && (
+                      <span className="guias-recepcao__paciente">
+                        Paciente: {g.pacienteNome} (dependente)
+                      </span>
+                    )}
+                  </td>
+                  <td>
+                    {formatarPrecCp(g.precCp)}
+                    {g.pacienteDependente && g.pacientePrecCp && (
+                      <span className="guias-recepcao__paciente">
+                        Dependente: {formatarPrecCp(g.pacientePrecCp)}
+                      </span>
+                    )}
+                  </td>
                   <td>{g.ocsNome}</td>
                   <td>{formatarData(g.validadeAte)}</td>
                   <td>

@@ -22,6 +22,17 @@ export const guiasMock: GuiaRecepcao[] = [
     ocsNome: 'Hospital Exemplo',
     validadeAte: '2026-12-01',
   },
+  {
+    guiaId: 3,
+    numero: '202610809',
+    beneficiarioNome: 'Marta Souza Lima',
+    precCp: '45810020001',
+    ocsNome: 'Hospital Exemplo',
+    validadeAte: '2026-12-05',
+    pacienteNome: 'Miguel Souza Lima',
+    pacientePrecCp: '45810020002',
+    pacienteDependente: true,
+  },
 ]
 
 const PDF_MOCK = '%PDF-1.4\n% Guia de encaminhamento (mock)\n%%EOF'
@@ -42,8 +53,10 @@ export const guiasRecepcaoMockApi: GuiasRecepcaoApi = {
     return guiasMock.filter(
       (g) =>
         semAcento(g.beneficiarioNome).includes(termo) ||
+        semAcento(g.pacienteNome ?? '').includes(termo) ||
         g.numero.includes(termo) ||
-        (termoDigitos !== '' && digitos(g.precCp).includes(termoDigitos)),
+        (termoDigitos !== '' && digitos(g.precCp).includes(termoDigitos)) ||
+        (termoDigitos !== '' && digitos(g.pacientePrecCp ?? '').includes(termoDigitos)),
     )
   },
 

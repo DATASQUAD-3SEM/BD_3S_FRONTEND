@@ -156,3 +156,5 @@
     flex-direction: column;
   }
 }
+
+.guias-recepcao__paciente { display: block; margin-top: 2px; font-size: 13px; color: #6b7a71; }
